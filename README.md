@@ -79,3 +79,8 @@ plugins: [],
 
 // npm install react-router-dom
 // npx shadcn@latest add card input label
+
+// menggunakan react-hook-form
+npm install react-hook-form
+npm install zod @hookform/resolvers
+npx shadcn@latest add form
