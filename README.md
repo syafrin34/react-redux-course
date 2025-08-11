@@ -84,3 +84,9 @@ plugins: [],
 npm install react-hook-form
 npm install zod @hookform/resolvers
 npx shadcn@latest add form
+
+// install json
+// npm install -g json-server
+// npx json-server -p 2000 db/db.json
+// npm install axios
+// npx shadcn@latest add skeleton

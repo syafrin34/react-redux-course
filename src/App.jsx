@@ -13,6 +13,7 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import NotFoundPage from "./pages/NotFoundPage";
 import LoginPage from "./pages/LoginPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
 //import './App.css'
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
         <Route path="/cart" Component={CartPage} />
         <Route path="*" Component={NotFoundPage} />
         <Route path="/login" Component={LoginPage} />
+        <Route path="/product/:productId" Component={ProductDetailPage} />
       </Routes>
       <Footer />
     </>

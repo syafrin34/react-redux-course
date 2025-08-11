@@ -1,3 +1,32 @@
 {
-  "products": []
+  "products": [
+    {
+      "id": 1,
+      "name": "Baybe Blue",
+      "price": 10000,
+      "stock": 0,
+      "url": "https://images.pexels.com/photos/1937336/pexels-photo-1937336.jpeg"
+    },
+    {
+      "id": 2,
+      "name": "Bloody Moon",
+      "price": 20000,
+      "stock": 12,
+      "url": "https://images.pexels.com/photos/45982/pexels-photo-45982.jpeg"
+    },
+    {
+      "id": 3,
+      "name": "Free Breeze",
+      "price": 300000,
+      "stock": 13,
+      "url": "https://images.pexels.com/photos/52518/jeans-pants-blue-shop-52518.jpeg"
+    },
+    {
+      "id": 4,
+      "name": "Oregano Flex",
+      "price": 40000,
+      "stock": 14,
+      "url": "https://images.pexels.com/photos/1937336/pexels-photo-1937336.jpeg"
+    }
+  ]
 }
