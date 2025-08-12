@@ -7,27 +7,32 @@ import viteLogo from "/vite.svg";
 // import { Button } from "./components/ui/button";
 // import { ProductCart } from "./components/ProductCart";
 import HomePage from "./pages/HomePage";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import CartPage from "./pages/Cartpage";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import NotFoundPage from "./pages/NotFoundPage";
 import LoginPage from "./pages/LoginPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import DashboardPage from "./pages/admin/DashboardPage";
 //import './App.css'
 
 function App() {
+  const locaton = useLocation();
   return (
     <>
-      <Header />
+      {!location.pathname.startsWith("/admin") ? <Header /> : null}
+
       <Routes>
         <Route path="/" Component={HomePage} />
         <Route path="/cart" Component={CartPage} />
         <Route path="*" Component={NotFoundPage} />
         <Route path="/login" Component={LoginPage} />
+        <Route path="/admin/product" Component={DashboardPage} />
         <Route path="/product/:productId" Component={ProductDetailPage} />
       </Routes>
-      <Footer />
+
+      {!location.pathname.startsWith("/admin") ? <Footer /> : null}
     </>
   );
 }

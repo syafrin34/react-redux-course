@@ -90,3 +90,5 @@ npx shadcn@latest add form
 // npx json-server -p 2000 db/db.json
 // npm install axios
 // npx shadcn@latest add skeleton
+// npx shadcn@latest add table
+/ npx shadcn@latest add pagination

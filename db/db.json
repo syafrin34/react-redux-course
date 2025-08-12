@@ -2,31 +2,87 @@
   "products": [
     {
       "id": 1,
-      "name": "Baybe Blue",
-      "price": 10000,
-      "stock": 0,
-      "url": "https://images.pexels.com/photos/1937336/pexels-photo-1937336.jpeg"
+      "name": "Classic White T-Shirt",
+      "price": 120000,
+      "stock": 25,
+      "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
     },
     {
       "id": 2,
-      "name": "Bloody Moon",
-      "price": 20000,
-      "stock": 12,
-      "url": "https://images.pexels.com/photos/45982/pexels-photo-45982.jpeg"
+      "name": "Black Oversized Hoodie",
+      "price": 250000,
+      "stock": 15,
+      "url": "https://images.pexels.com/photos/6311397/pexels-photo-6311397.jpeg"
     },
     {
       "id": 3,
-      "name": "Free Breeze",
-      "price": 300000,
-      "stock": 13,
-      "url": "https://images.pexels.com/photos/52518/jeans-pants-blue-shop-52518.jpeg"
+      "name": "Denim Jacket",
+      "price": 350000,
+      "stock": 12,
+      "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
     },
     {
       "id": 4,
-      "name": "Oregano Flex",
-      "price": 40000,
+      "name": "Striped Polo Shirt",
+      "price": 180000,
+      "stock": 18,
+      "url": "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg"
+    },
+    {
+      "id": 5,
+      "name": "Basic Black T-Shirt",
+      "price": 110000,
+      "stock": 30,
+      "url": "https://images.pexels.com/photos/10026400/pexels-photo-10026400.jpeg"
+    },
+    {
+      "id": 6,
+      "name": "Flannel Checkered Shirt",
+      "price": 220000,
       "stock": 14,
-      "url": "https://images.pexels.com/photos/1937336/pexels-photo-1937336.jpeg"
+      "url": "https://images.pexels.com/photos/2867599/pexels-photo-2867599.jpeg"
+    },
+    {
+      "id": 7,
+      "name": "Oversized Beige Sweater",
+      "price": 280000,
+      "stock": 9,
+      "url": "https://images.pexels.com/photos/6311415/pexels-photo-6311415.jpeg"
+    },
+    {
+      "id": 8,
+      "name": "Sporty Tracksuit",
+      "price": 400000,
+      "stock": 8,
+      "url": "https://images.pexels.com/photos/7679723/pexels-photo-7679723.jpeg"
+    },
+    {
+      "id": 9,
+      "name": "White Cotton Shirt",
+      "price": 150000,
+      "stock": 20,
+      "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+    },
+    {
+      "id": 10,
+      "name": "Casual Graphic Tee",
+      "price": 130000,
+      "stock": 22,
+      "url": "https://images.pexels.com/photos/10026402/pexels-photo-10026402.jpeg"
+    },
+    {
+      "id": 11,
+      "name": "Long Sleeve Henley",
+      "price": 170000,
+      "stock": 16,
+      "url": "https://images.pexels.com/photos/1040420/pexels-photo-1040420.jpeg"
+    },
+    {
+      "id": 12,
+      "name": "Slim Fit Blue Jeans",
+      "price": 320000,
+      "stock": 10,
+      "url": "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg"
     }
   ]
 }
