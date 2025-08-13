@@ -20,7 +20,7 @@ import { axiosInstance } from "@/lib/axios";
 import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IoAdd } from "react-icons/io5";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const DashboardPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -77,10 +77,12 @@ const DashboardPage = () => {
       title="Product Management"
       description="managing our product"
       rightSection={
-        <Button>
-          <IoAdd className="h-6 w-6 mr-2" />
-          Add Product
-        </Button>
+        <Link to="/admin/products/create">
+          <Button>
+            <IoAdd className="h-6 w-6 mr-2" />
+            Add Product
+          </Button>
+        </Link>
       }
     >
       <div className="mb-6">

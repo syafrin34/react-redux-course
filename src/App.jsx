@@ -15,6 +15,8 @@ import NotFoundPage from "./pages/NotFoundPage";
 import LoginPage from "./pages/LoginPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import DashboardPage from "./pages/admin/DashboardPage";
+import CreateProductPage from "./pages/admin/CreateProductPage";
+import EditProductPage from "./pages/admin/EditProductPage";
 //import './App.css'
 
 function App() {
@@ -28,8 +30,12 @@ function App() {
         <Route path="/cart" Component={CartPage} />
         <Route path="*" Component={NotFoundPage} />
         <Route path="/login" Component={LoginPage} />
-        <Route path="/admin/product" Component={DashboardPage} />
         <Route path="/product/:productId" Component={ProductDetailPage} />
+        <Route path="/admin">
+          <Route path="products" Component={DashboardPage} />
+          <Route path="products/create" Component={CreateProductPage} />
+          <Route path="products/edit" Component={EditProductPage} />
+        </Route>
       </Routes>
 
       {!location.pathname.startsWith("/admin") ? <Footer /> : null}
