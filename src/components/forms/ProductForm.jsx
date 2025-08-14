@@ -34,13 +34,21 @@ const productFormSchema = z.object({
 });
 
 export const ProductForm = (props) => {
-  const { onSubmit, cardTitle, buttonTitle } = props;
+  const {
+    onSubmit,
+    cardTitle,
+    buttonTitle,
+    defaultName,
+    defaultPrice,
+    defaultStock,
+    defaultImageUrl,
+  } = props;
   const form = useForm({
     defaultValues: {
-      name: "",
-      price: 0,
-      stock: 0,
-      imageUrl: "",
+      name: defaultName || "",
+      price: defaultPrice || 0,
+      stock: defaultStock || 0,
+      imageUrl: defaultImageUrl ? defaultImageUrl : "",
     },
     resolver: zodResolver(productFormSchema),
   });

@@ -34,7 +34,7 @@ function App() {
         <Route path="/admin">
           <Route path="products" Component={DashboardPage} />
           <Route path="products/create" Component={CreateProductPage} />
-          <Route path="products/edit" Component={EditProductPage} />
+          <Route path="products/edit/:productId" Component={EditProductPage} />
         </Route>
       </Routes>
 

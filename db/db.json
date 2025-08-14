@@ -2,10 +2,10 @@
   "products": [
     {
       "id": "1",
-      "name": "Classic White T-Shirt",
-      "price": 120000,
-      "stock": 25,
-      "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+      "name": "Classic White T-Shirt12",
+      "price": 150000,
+      "stock": 15,
+      "url": "https://images.pexels.com/photos/428338/pexels-photo-4283381.jpeg"
     },
     {
       "id": "2",
@@ -90,20 +90,6 @@
       "price": 230000,
       "stock": 12,
       "url": "https://palceholder.com/even.jpg"
-    },
-    {
-      "id": "be44",
-      "name": "kemeja fill",
-      "price": 1200000,
-      "stock": 14,
-      "url": "https://emirable.com/file.jpg"
-    },
-    {
-      "id": "53c1",
-      "name": "celana huge",
-      "price": 120000,
-      "stock": 23,
-      "url": "https://emirable.com/file-celana.jpg"
     }
   ]
 }

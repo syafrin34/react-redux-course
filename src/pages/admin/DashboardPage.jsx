@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/table";
 import { axiosInstance } from "@/lib/axios";
 
-import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
+import { ChevronLeft, ChevronRight, Edit, Ellipsis, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IoAdd } from "react-icons/io5";
 import { Link, useSearchParams } from "react-router-dom";
@@ -59,6 +59,17 @@ const DashboardPage = () => {
     } else {
       searchParams.delete("search");
       setSearchParams(searchParams);
+    }
+  };
+  const handleDeleteProduct = async (productId) => {
+    const shouldDelete = confirm("Are you sure to delete this product ?");
+    if (!shouldDelete) return;
+    try {
+      await axiosInstance.delete("/products/" + productId);
+      alert("Product deleted");
+      fetchProduct();
+    } catch (err) {
+      console.log(err);
     }
   };
   useEffect(() => {
@@ -118,9 +129,21 @@ const DashboardPage = () => {
                 </TableCell>
                 <TableCell>{product.stock}</TableCell>
                 <TableCell>
-                  <Button variant="ghost" size="icon">
-                    <Ellipsis className="w-6 h-6" />
-                  </Button>
+                  <div className="flex gap-4">
+                    <Link to={"/admin/products/edit/" + product.id}>
+                      <Button variant="ghost" size="icon">
+                        {/* <Ellipsis className="w-6 h-6" /> */}
+                        <Edit className="w-6 h-6" />
+                      </Button>
+                    </Link>
+                    <Button
+                      onClick={() => handleDeleteProduct(product.id)}
+                      variant="destructive"
+                      size="icon"
+                    >
+                      <Trash className="w-6 h-6" />
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             );
