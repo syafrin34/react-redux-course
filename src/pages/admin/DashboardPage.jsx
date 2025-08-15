@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Pagination,
   PaginationContent,
@@ -21,12 +22,14 @@ import { ChevronLeft, ChevronRight, Edit, Ellipsis, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IoAdd } from "react-icons/io5";
 import { Link, useSearchParams } from "react-router-dom";
+import { check } from "zod";
 
 const DashboardPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [hasNextPage, settHasNextPage] = useState(true);
   const [searchItem, setSearchItem] = useState("");
+  const [selectedId, setSelectedId] = useState([]);
   const handleNextPage = () => {
     searchParams.set("page", Number(searchParams.get("page")) + 1);
     setSearchParams(searchParams);
@@ -72,6 +75,22 @@ const DashboardPage = () => {
       console.log(err);
     }
   };
+
+  const handleOnCheckedProduct = (productId, checked) => {
+    if (checked) {
+      const prevSelectedId = [...selectedId];
+      prevSelectedId.push(productId);
+      setSelectedId(prevSelectedId);
+      // setSelectedId([ ...selectedId, productId])
+    } else {
+      const productIndex = selectedId.findIndex((id) => {
+        return (id = productId);
+      });
+      const prevSelectedId = [...selectedId];
+      prevSelectedId.splice(productIndex, 1);
+      setSelectedId(prevSelectedId);
+    }
+  };
   useEffect(() => {
     if (searchParams.get("page")) {
       fetchProduct();
@@ -111,6 +130,7 @@ const DashboardPage = () => {
       <Table className="p-4 border rounded-md">
         <TableHeader>
           <TableRow>
+            <TableHead></TableHead>
             <TableHead>ID</TableHead>
             <TableHead>Product Name</TableHead>
             <TableHead>Price</TableHead>
@@ -122,6 +142,14 @@ const DashboardPage = () => {
           {products.map((product) => {
             return (
               <TableRow>
+                <TableCell>
+                  <Checkbox
+                    onCheckedChange={(checked) =>
+                      handleOnCheckedProduct(product.id, checked)
+                    }
+                    checked={selectedId.includes(product.id)}
+                  />
+                </TableCell>
                 <TableCell>{product.id}</TableCell>
                 <TableCell>{product.name}</TableCell>
                 <TableCell>
