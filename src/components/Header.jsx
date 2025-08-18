@@ -3,8 +3,18 @@ import { Input } from "./ui/input";
 import { IoCart, IoHeart } from "react-icons/io5";
 import { Separator } from "./ui/separator";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 
 export const Header = () => {
+  // const counterSelector = useSelector((state) => state.counter);
+  const userSelector = useSelector((state) => state.user);
+  const dispatch = useDispatch();
+  const handleLogout = () => {
+    localStorage.removeItem("current-user");
+    dispatch({
+      type: "USER_LOGOUT",
+    });
+  };
   return (
     <header className="h-16 border-b flex items-center justify-between px-8">
       <p className="text-2xl font-bold hover:cursor-pointer">
@@ -25,10 +35,28 @@ export const Header = () => {
         </div>
         <Separator orientation="vertical" className="h-full" />
         <div className="flex space-x-2">
-          <Link to="/login">
-            <Button>Log In</Button>
-          </Link>
-          <Button variant="outline">Sign Up</Button>
+          {userSelector.id ? (
+            <>
+              <p>
+                {" "}
+                Hello {userSelector.username} ({userSelector.role})
+              </p>
+              <Button onClick={handleLogout} variant="destructive">
+                Log Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">
+                <Button>Log In</Button>
+              </Link>
+              <Link to="/register">
+                <Button variant="outline">Sign Up</Button>
+              </Link>
+            </>
+          )}
+
+          {/* <p>{counterSelector.count}</p> */}
         </div>
       </div>
     </header>

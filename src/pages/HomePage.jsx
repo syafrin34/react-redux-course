@@ -7,11 +7,13 @@ import { Footer } from "../components/Footer";
 import { Button } from "../components/ui/button";
 import { ProductCart } from "../components/ProductCart";
 import { axiosInstance } from "@/lib/axios";
+import { useSelector } from "react-redux";
 
 const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [count, setCount] = useState(0);
   const [products, setProducts] = useState([]);
+  const userSelector = useSelector((state) => state.user);
   //   const productRow = [
   //   {
   //     name: "Baybe Blue",
@@ -77,7 +79,7 @@ const HomePage = () => {
           </h1>
           <p>
             New era Commerce provides you with the finest clotings and ensures
-            your confidence throughout your days
+            your confidence throughout your days {userSelector.username}
           </p>
         </div>
         {loading ? (

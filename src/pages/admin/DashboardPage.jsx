@@ -64,13 +64,33 @@ const DashboardPage = () => {
       setSearchParams(searchParams);
     }
   };
-  const handleDeleteProduct = async (productId) => {
-    const shouldDelete = confirm("Are you sure to delete this product ?");
+  //  const handleDeleteProduct = async (productId) => {
+  //code sebelumnya di refactor
+  // const shouldDelete = confirm("Are you sure to delete this product ?");
+  // if (!shouldDelete) return;
+  // try {
+  //   await axiosInstance.delete("/products/" + productId);
+  //   alert("Product deleted");
+  //   fetchProduct();
+  // } catch (err) {
+  //   console.log(err);
+  // }
+  // }
+  const handleDeleteProduct = async () => {
+    const shouldDelete = confirm(
+      `Are you sure want to delete ${selectedId.length}  products`
+    );
     if (!shouldDelete) return;
+    const deletePromises = selectedId.map((productId) => {
+      return axiosInstance.delete("/products/" + productId);
+    });
+
     try {
-      await axiosInstance.delete("/products/" + productId);
-      alert("Product deleted");
-      fetchProduct();
+      await Promise.all(deletePromises);
+      alert(`Successfully delete ${selectedId.length} products!`);
+      searchParams.set("page", Number(1));
+      setSearchParams(searchParams);
+      setSelectedId([]);
     } catch (err) {
       console.log(err);
     }
@@ -107,12 +127,20 @@ const DashboardPage = () => {
       title="Product Management"
       description="managing our product"
       rightSection={
-        <Link to="/admin/products/create">
-          <Button>
-            <IoAdd className="h-6 w-6 mr-2" />
-            Add Product
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          {selectedId.length ? (
+            <Button variant="destructive" onClick={handleDeleteProduct}>
+              Delete Products
+            </Button>
+          ) : null}
+
+          <Link to="/admin/products/create">
+            <Button>
+              <IoAdd className="h-6 w-6 mr-2" />
+              Add Product
+            </Button>
+          </Link>
+        </div>
       }
     >
       <div className="mb-6">
@@ -157,21 +185,21 @@ const DashboardPage = () => {
                 </TableCell>
                 <TableCell>{product.stock}</TableCell>
                 <TableCell>
-                  <div className="flex gap-4">
-                    <Link to={"/admin/products/edit/" + product.id}>
-                      <Button variant="ghost" size="icon">
-                        {/* <Ellipsis className="w-6 h-6" /> */}
-                        <Edit className="w-6 h-6" />
-                      </Button>
-                    </Link>
-                    <Button
+                  {/* <div className="flex gap-4"> */}
+                  <Link to={"/admin/products/edit/" + product.id}>
+                    <Button variant="ghost" size="icon">
+                      {/* <Ellipsis className="w-6 h-6" /> */}
+                      <Edit className="w-6 h-6" />
+                    </Button>
+                  </Link>
+                  {/* <Button
                       onClick={() => handleDeleteProduct(product.id)}
                       variant="destructive"
                       size="icon"
                     >
                       <Trash className="w-6 h-6" />
-                    </Button>
-                  </div>
+                    </Button> */}
+                  {/* </div> */}
                 </TableCell>
               </TableRow>
             );

@@ -91,4 +91,5 @@ npx shadcn@latest add form
 // npm install axios
 // npx shadcn@latest add skeleton
 // npx shadcn@latest add table
-/ npx shadcn@latest add pagination
+// npx shadcn@latest add pagination
+// npm install redux react-redux

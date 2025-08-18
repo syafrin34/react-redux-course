@@ -1,13 +1,6 @@
 {
   "products": [
     {
-      "id": "1",
-      "name": "Classic White T-Shirt12",
-      "price": 150000,
-      "stock": 15,
-      "url": "https://images.pexels.com/photos/428338/pexels-photo-4283381.jpeg"
-    },
-    {
       "id": "2",
       "name": "Black Oversized Hoodie",
       "price": 250000,
@@ -69,27 +62,20 @@
       "price": 130000,
       "stock": 22,
       "url": "https://images.pexels.com/photos/10026402/pexels-photo-10026402.jpeg"
+    }
+  ],
+  "users": [
+    {
+      "id": "31c5",
+      "username": "admin",
+      "password": "admin123",
+      "role": "user"
     },
     {
-      "id": "11",
-      "name": "Long Sleeve Henley",
-      "price": 170000,
-      "stock": 16,
-      "url": "https://images.pexels.com/photos/1040420/pexels-photo-1040420.jpeg"
-    },
-    {
-      "id": "12",
-      "name": "Slim Fit Blue Jeans",
-      "price": 320000,
-      "stock": 10,
-      "url": "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg"
-    },
-    {
-      "id": "6189",
-      "name": "kaos biru",
-      "price": 230000,
-      "stock": 12,
-      "url": "https://palceholder.com/even.jpg"
+      "id": "80df",
+      "username": "root",
+      "password": "root1234",
+      "role": "admin"
     }
   ]
 }
