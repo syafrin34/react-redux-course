@@ -21,6 +21,8 @@ import CounterPage from "./pages/CounterPage";
 import RegisterPage from "./pages/RegistePage";
 import { useDispatch } from "react-redux";
 import { useHydration } from "./hooks/useHydration";
+import HistoryPage from "./pages/HistoryPage";
+import HistoryDetailPage from "./pages/HistoryDetailPage";
 //import './App.css'
 
 function App() {
@@ -40,6 +42,8 @@ function App() {
         <Route path="/cart" Component={CartPage} />
         <Route path="*" Component={NotFoundPage} />
         <Route path="/login" Component={LoginPage} />
+        <Route path="/history" Component={HistoryPage} />
+        <Route path="/history/:transactionId" Component={HistoryDetailPage} />
         <Route path="/register" Component={RegisterPage} />
         <Route path="/counter" Component={CounterPage} />
         <Route path="/product/:productId" Component={ProductDetailPage} />

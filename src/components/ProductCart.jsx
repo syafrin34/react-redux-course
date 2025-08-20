@@ -2,13 +2,70 @@ import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Link } from "react-router-dom";
 import { IoIosAdd, IoIosRemove, IoMdNavigate } from "react-icons/io";
+import { axiosInstance } from "@/lib/axios";
+import { useDispatch, useSelector } from "react-redux";
+import { AlertCircle } from "lucide-react";
+import axios from "axios";
+import { fetchCart } from "@/service/cartService";
 
 export const ProductCart = ({ url, name, price, stock, id }) => {
   //const {url, name, price, stock} = props
 
   //let quantity = 0
+  const dispatch = useDispatch();
   let maxQty = stock;
-  const addToCart = (param) => {
+  const userSelector = useSelector((state) => state.user);
+  // const fetchCart = async () => {
+  //   try {
+  //     const cartResponse = await axiosInstance.get("/carts", {
+  //       params: {
+  //         userId: useSelector.id,
+  //         _embed: "product",
+  //       },
+  //     });
+  //     dispatch({ type: "CART_GET", payload: cartResponse.data });
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // };
+  const addToCart = async (param) => {
+    if (!userSelector.id) {
+      alert("Please log in first");
+      return;
+    }
+    try {
+      const cartResponse = await axiosInstance.get("/carts", {
+        params: {
+          userId: userSelector.id,
+          _embed: "product",
+        },
+      });
+
+      const existProduct = cartResponse.data.find((cart) => {
+        return cart.productId === id;
+      });
+
+      if (!existProduct) {
+        await axiosInstance.post("/carts", {
+          userId: userSelector.id,
+          productId: id,
+          quantity: order,
+        });
+      } else {
+        if (existProduct.quantity + order > existProduct.product.stock) {
+          alert("Quantity is over the stock");
+          return;
+        }
+        await axiosInstance.patch("/carts/" + existProduct.id, {
+          quantity: existProduct.quantity + order,
+        });
+      }
+      alert(" item added to cart");
+
+      fetchCart(userSelector.id);
+    } catch (err) {
+      console.log(err);
+    }
     alert("Add To cart pressed " + param);
   };
 
@@ -77,8 +134,9 @@ export const ProductCart = ({ url, name, price, stock, id }) => {
             </Button>
           </div>
           {/* <Button onClick={()=>addToCart(5)} className="w-full">Add To Cart</Button> */}
+
           <Button
-            disabled={!Boolean(stock)}
+            disabled={!Boolean(stock) || order < 1}
             onClick={() => addToCart(order)}
             className="w-full"
           >

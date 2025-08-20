@@ -4,28 +4,28 @@
       "id": "2",
       "name": "Black Oversized Hoodie",
       "price": 250000,
-      "stock": 15,
+      "stock": 0,
       "url": "https://images.pexels.com/photos/6311397/pexels-photo-6311397.jpeg"
     },
     {
       "id": "3",
       "name": "Denim Jacket",
       "price": 350000,
-      "stock": 12,
+      "stock": 8,
       "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
     },
     {
       "id": "4",
       "name": "Striped Polo Shirt",
       "price": 180000,
-      "stock": 18,
+      "stock": 0,
       "url": "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg"
     },
     {
       "id": "5",
       "name": "Basic Black T-Shirt",
       "price": 110000,
-      "stock": 30,
+      "stock": 25,
       "url": "https://images.pexels.com/photos/10026400/pexels-photo-10026400.jpeg"
     },
     {
@@ -46,14 +46,14 @@
       "id": "8",
       "name": "Sporty Tracksuit",
       "price": 400000,
-      "stock": 8,
+      "stock": 6,
       "url": "https://images.pexels.com/photos/7679723/pexels-photo-7679723.jpeg"
     },
     {
       "id": "9",
       "name": "White Cotton Shirt",
       "price": 150000,
-      "stock": 20,
+      "stock": 18,
       "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
     },
     {
@@ -76,6 +76,242 @@
       "username": "root",
       "password": "root1234",
       "role": "admin"
+    },
+    {
+      "id": "4ce3",
+      "username": "budiman",
+      "password": "budiman123",
+      "role": "user"
+    }
+  ],
+  "carts": [],
+  "transactions": [
+    {
+      "id": "123",
+      "userId": "31c5",
+      "totalPrice": 100000,
+      "tax": 10000,
+      "transactionDate": "2025-01-01",
+      "items": []
+    },
+    {
+      "id": "d456",
+      "userId": "31c5",
+      "totalPrice": 700000,
+      "tax": 70000,
+      "transactionDate": "2025-08-19T04:57:51.605Z",
+      "items": [
+        {
+          "id": "c6bf",
+          "userId": "31c5",
+          "productId": "3",
+          "quantity": 2,
+          "product": {
+            "id": "3",
+            "name": "Denim Jacket",
+            "price": 350000,
+            "stock": 12,
+            "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fdf3",
+      "userId": "31c5",
+      "totalPrice": 3760000,
+      "tax": 376000,
+      "transactionDate": "2025-08-19T05:08:41.240Z",
+      "items": [
+        {
+          "id": "c6bf",
+          "userId": "31c5",
+          "productId": "3",
+          "quantity": 2,
+          "product": {
+            "id": "3",
+            "name": "Denim Jacket",
+            "price": 350000,
+            "stock": 12,
+            "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+          }
+        },
+        {
+          "id": "1f43",
+          "userId": "31c5",
+          "productId": "4",
+          "quantity": 17,
+          "product": {
+            "id": "4",
+            "name": "Striped Polo Shirt",
+            "price": 180000,
+            "stock": 18,
+            "url": "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "19e0",
+      "userId": "31c5",
+      "totalPrice": 3760000,
+      "tax": 376000,
+      "transactionDate": "2025-08-19T05:12:12.385Z",
+      "items": [
+        {
+          "id": "c6bf",
+          "userId": "31c5",
+          "productId": "3",
+          "quantity": 2,
+          "product": {
+            "id": "3",
+            "name": "Denim Jacket",
+            "price": 350000,
+            "stock": 12,
+            "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+          }
+        },
+        {
+          "id": "1f43",
+          "userId": "31c5",
+          "productId": "4",
+          "quantity": 17,
+          "product": {
+            "id": "4",
+            "name": "Striped Polo Shirt",
+            "price": 180000,
+            "stock": 18,
+            "url": "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ebb6",
+      "userId": "31c5",
+      "totalPrice": 3760000,
+      "tax": 376000,
+      "transactionDate": "2025-08-19T05:13:00.242Z",
+      "items": [
+        {
+          "id": "c6bf",
+          "userId": "31c5",
+          "productId": "3",
+          "quantity": 2,
+          "product": {
+            "id": "3",
+            "name": "Denim Jacket",
+            "price": 350000,
+            "stock": 12,
+            "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+          }
+        },
+        {
+          "id": "1f43",
+          "userId": "31c5",
+          "productId": "4",
+          "quantity": 17,
+          "product": {
+            "id": "4",
+            "name": "Striped Polo Shirt",
+            "price": 180000,
+            "stock": 18,
+            "url": "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e92a",
+      "userId": "31c5",
+      "totalPrice": 880000,
+      "tax": 88000,
+      "transactionDate": "2025-08-19T05:14:22.372Z",
+      "items": [
+        {
+          "id": "c6bf",
+          "userId": "31c5",
+          "productId": "3",
+          "quantity": 2,
+          "product": {
+            "id": "3",
+            "name": "Denim Jacket",
+            "price": 350000,
+            "stock": 10,
+            "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+          }
+        },
+        {
+          "id": "1f43",
+          "userId": "31c5",
+          "productId": "4",
+          "quantity": 1,
+          "product": {
+            "id": "4",
+            "name": "Striped Polo Shirt",
+            "price": 180000,
+            "stock": 1,
+            "url": "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "56c0",
+      "userId": "31c5",
+      "totalPrice": 1100000,
+      "tax": 110000,
+      "transactionDate": "2025-08-19T05:28:10.772Z",
+      "items": [
+        {
+          "id": "45f0",
+          "userId": "31c5",
+          "productId": "8",
+          "quantity": 2,
+          "product": {
+            "id": "8",
+            "name": "Sporty Tracksuit",
+            "price": 400000,
+            "stock": 8,
+            "url": "https://images.pexels.com/photos/7679723/pexels-photo-7679723.jpeg"
+          }
+        },
+        {
+          "id": "5afb",
+          "userId": "31c5",
+          "productId": "9",
+          "quantity": 2,
+          "product": {
+            "id": "9",
+            "name": "White Cotton Shirt",
+            "price": 150000,
+            "stock": 20,
+            "url": "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8538",
+      "userId": "4ce3",
+      "totalPrice": 550000,
+      "tax": 55000,
+      "transactionDate": "2025-08-19T11:05:49.138Z",
+      "items": [
+        {
+          "id": "6c20",
+          "userId": "4ce3",
+          "productId": "5",
+          "quantity": 5,
+          "product": {
+            "id": "5",
+            "name": "Basic Black T-Shirt",
+            "price": 110000,
+            "stock": 30,
+            "url": "https://images.pexels.com/photos/10026400/pexels-photo-10026400.jpeg"
+          }
+        }
+      ]
     }
   ]
 }

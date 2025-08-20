@@ -4,10 +4,11 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
-import { legacy_createStore } from "redux";
-import { reducers } from "./store/store";
+import { globalStore } from "./store/store";
+// import { legacy_createStore } from "redux";
+// import { reducers } from "./store/store";
 
-const globalStore = legacy_createStore(reducers);
+//const globalStore = legacy_createStore(reducers);
 createRoot(document.getElementById("root")).render(
   <Provider store={globalStore}>
     <StrictMode>

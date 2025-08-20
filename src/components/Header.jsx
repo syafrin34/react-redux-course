@@ -4,10 +4,15 @@ import { IoCart, IoHeart } from "react-icons/io5";
 import { Separator } from "./ui/separator";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { axiosInstance } from "@/lib/axios";
+import { useEffect } from "react";
+import { fetchCart } from "@/service/cartService";
+import { History } from "lucide-react";
 
 export const Header = () => {
   // const counterSelector = useSelector((state) => state.counter);
   const userSelector = useSelector((state) => state.user);
+  const cartSelector = useSelector((state) => state.cart);
   const dispatch = useDispatch();
   const handleLogout = () => {
     localStorage.removeItem("current-user");
@@ -15,6 +20,23 @@ export const Header = () => {
       type: "USER_LOGOUT",
     });
   };
+
+  // const fetchCart = async () => {
+  //   try {
+  //     const cartResponse = await axiosInstance.get("/carts", {
+  //       params: {
+  //         userId: useSelector.id,
+  //         _embed: "product",
+  //       },
+  //     });
+  //     dispatch({ type: "CART_GET", payload: cartResponse.data });
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // };
+  useEffect(() => {
+    fetchCart(userSelector.id);
+  }, []);
   return (
     <header className="h-16 border-b flex items-center justify-between px-8">
       <p className="text-2xl font-bold hover:cursor-pointer">
@@ -26,12 +48,17 @@ export const Header = () => {
         <div className="flex  space-x-2">
           <Link to="/cart">
             <Button size="icon" variant="ghost">
-              <IoCart className="h-6 w-6" />
+              <IoCart className="h-6 w-6 mr-2" />
+              <span className="text-lg font-bold">
+                {cartSelector.items.length}
+              </span>
             </Button>
           </Link>
-          <Button size="icon" variant="ghost">
-            <IoHeart className="h-6 w-6" />
-          </Button>
+          <Link to="/history">
+            <Button size="icon" variant="ghost">
+              <History className="h-6 w-6" />
+            </Button>
+          </Link>
         </div>
         <Separator orientation="vertical" className="h-full" />
         <div className="flex space-x-2">
